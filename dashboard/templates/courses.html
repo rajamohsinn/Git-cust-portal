@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Courses</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+        .navbar {
+            background: linear-gradient(to right, #0f3460, #e94560);
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        .navbar h1 { font-size: 18px; font-weight: 700; }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+        .navbar a:hover { background: rgba(255,255,255,0.35); }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+        .section h3 {
+            color: #0f3460;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+        .course-card {
+            border: 1.5px solid #e8ecf0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: box-shadow 0.2s;
+        }
+        .course-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .course-info h4 { color: #0f3460; font-size: 15px; margin-bottom: 4px; }
+        .course-info p { color: #666; font-size: 13px; }
+        .course-info span {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #0f3460;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 6px;
+        }
+        .btn-enroll {
+            background: linear-gradient(to right, #0f3460, #e94560);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor:

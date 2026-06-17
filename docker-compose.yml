@@ -1,0 +1,51 @@
+version: '3.8'
+services:
+  student-service:
+    build: ./student-service
+    container_name: student-service
+    ports:
+      - "5000:5000"
+    networks:
+      - cust-network
+
+  lms-service:
+    build: ./lms-service
+    container_name: lms-service
+    ports:
+      - "5001:5001"
+    networks:
+      - cust-network
+
+  exam-service:
+    build: ./exam-service
+    container_name: exam-service
+    ports:
+      - "5002:5002"
+    depends_on:
+      - student-service
+      - lms-service
+    environment:
+      - STUDENT_SERVICE_URL=http://student-service:5000
+      - LMS_SERVICE_URL=http://lms-service:5001
+    networks:
+      - cust-network
+
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    ports:
+      - "5003:5003"
+    depends_on:
+      - student-service
+      - lms-service
+      - exam-service
+    environment:
+      - STUDENT_SERVICE_URL=http://student-service:5000
+      - LMS_SERVICE_URL=http://lms-service:5001
+      - EXAM_SERVICE_URL=http://exam-service:5002
+    networks:
+      - cust-network
+
+networks:
+  cust-network:
+    driver: bridge

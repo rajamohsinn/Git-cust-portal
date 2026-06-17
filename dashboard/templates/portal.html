@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Student Control Panel</h1>
+        <a href="/logout">Logout</a>
+    </div>
+    <div class="container">
+        <h2>Welcome, {{ profile.full_name }} ({{ profile.username.upper() }})</h2>
+        <br>
+        
+        <div class="card">
+            <h2>View / Update Personal Profile</h2>
+            <form method="POST" class="flex-form">
+                <label>Email: <input type="email" name="email" value="{{ profile.email or '' }}" required></label>
+                <label>Phone: <input type="text" name="phone" value="{{ profile.phone or '' }}" required></label>
+                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Enroll in Available Course Offerings</h2>
+            {% if available_courses %}
+                <form action="/enroll" method="POST" class="flex-form">
+                    <select name="course_id" required>
+                        {% for c in available_courses %}
+                            <option value="{{ c.id }}">{{ c.code }} - {{ c.name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-success">Confirm Enrollment</button>
+                </form>
+            {% else %}
+                <p style="color:green; font-size:14px;">You are currently registered for all available courses.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Current Course Registrations</h2>
+            <table>
+                <tr><th>Course Code</th><th>Course Title</th></tr>
+                {% for c in enrolled %}
+                    <tr><td>{{ c.code }}</td><td>{{ c.name }}</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Official Academic Date Sheets</h2>
+            <table>
+                <tr><th>Course Title</th><th>Exam Date</th><th>Time Slot</th></tr>
+                {% for d in datesheet %}
+                    <tr><td>{{ d.course_name }}</td><td>{{ d.exam_date }}</td><td>{{ d.exam_time }}</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Published Academic Results</h2>
+            <table>
+                <tr><th>Course Title</th><th>Marks Obtained</th><th>Grade Assigned</th></tr>
+                {% for r in results %}
+                    <tr><td>{{ r.course_name }}</td><td>{{ r.marks }} / 100</td><td><strong>{{ r.grade }}</strong></td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>
